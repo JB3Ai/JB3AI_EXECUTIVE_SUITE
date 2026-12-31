@@ -1,75 +1,52 @@
-# React + TypeScript + Vite
+# JB³ Executive Suite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Prototype executive dashboard for lead briefings and outbound sponsorship workflows.**
 
-Currently, two official plugins are available:
+## Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+This repository contains a React/TypeScript single-page dashboard with two visible areas:
 
-## React Compiler
+- **Inbound Leads & AI Briefings:** currently a placeholder.
+- **SponsorFlow Outbound:** a more developed interface with campaign cards, contact triage and metrics, currently driven by **mock data**.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+There is **no backend service or production integration implemented in this repository**. The presentation should not be mistaken for live CRM, sponsorship automation, or connected analytics.
 
-## Expanding the ESLint configuration
+## Technology
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- React 19, TypeScript, Vite
+- Tailwind CSS, Recharts, Firebase and Lucide listed as dependencies
+- A Google Apps Script fetch helper exists, but is not currently integrated into the dashboard
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Local development
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+The agent notes in `AGENTS.md` specify Node.js 20 and npm 10.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm ci
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The repository includes the following checks:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm run lint
+npm run build
 ```
+
+These commands are taken from the repository documentation and `package.json`; they were not run during this README update.
+
+## Known development limitations
+
+The existing `AGENTS.md` reports that Tailwind dependencies are installed but the plugin and CSS import are not configured, which may leave the interface unstyled. It also documents placeholder inbound content, duplicated mock datasets and unused shared components.
+
+Review `AGENTS.md` before making interface or integration changes. Keep real credentials in local, ignored files and do not use real sponsor/customer information in mock datasets.
+
+## Status
+
+**Prototype — mock-data UI, not production-ready.**
+
+## JB³ and OS³
+
+The Executive Suite belongs to the JB³ business automation portfolio. It may connect to wider OS³ workflows in future, but a functioning OS³ integration has not been verified.
+
+[Explore JB³ projects](https://github.com/JB3Ai/JB3Ai)
